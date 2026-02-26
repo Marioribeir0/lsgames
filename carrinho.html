@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <link rel="icon" href="./imagens/LSGames.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho de Compras - LS Games</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: rgb(138,34,195);
+            background: linear-gradient(0deg, rgba(138,34,195,1) 0%, rgba(7,59,126,1) 60%);
+            background-size: cover; 
+            background-repeat: no-repeat; 
+            background-position: center; 
+            height: 100vh; 
+            margin: 0; 
+            padding: 0; 
+            display: flex;
+            flex-direction: column; 
+            justify-content: flex-start;
+            align-items: center; 
+            color: #ffffff;
+            text-align: center;
+            justify-content: space-between;
+        }
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #333;
+            border-radius: 10px;
+        }
+        .header, .total, .checkout-button {
+            margin: 20px 0;
+        }
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0;
+        }
+        .quantity-controls button {
+            background: #555;
+            border: none;
+            color: #fff;
+            font-size: 1em;
+            cursor: pointer;
+            margin: 0 5px;
+            padding: 5px 10px;
+        }
+        .checkout-button button {
+            background-color: #007bff;
+            color: #fff;
+            padding: 10px 20px;
+            font-size: 1em;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .carrinhocor{
+            color: white;
+        }
+
+        footer {
+            background-color: #1e1e1e;
+            color: white;
+            text-align: center;
+            padding: 2px 0;
+            width: 100%;
+        }   
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Carrinho de Compras</h1>
+        </div>
+        <div id="cart-items">
+        
+        </div>
+        <div class="total">
+            <strong>Total:</strong>
+            <span id="total-value">R$ 0,00</span>
+        </div>
+        <div class="checkout-button">
+            <button onclick="finalizarCompra()">Finalizar Compra</button>
+        </div>
+        <a  class="carrinhocor"href="home.html" ">Voltar para o Inicio</a>
+    </div>
+
+    <script>
+        
+        function carregarCarrinho() {
+            const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            const cartItemsContainer = document.getElementById("cart-items");
+            cartItemsContainer.innerHTML = ""; 
+            let total = 0;
+
+            
+            if (carrinho.length === 0) {
+                cartItemsContainer.innerHTML = "<p>O carrinho está vazio.</p>";
+                document.getElementById("total-value").textContent = "R$ 0,00";
+                return;
+            }
+
+            
+            carrinho.forEach((item, index) => {
+                const preco = parseFloat(item.preco.replace("R$", "").replace(",", "."));
+                const subtotal = preco * item.quantidade;
+                total += subtotal;
+
+                
+                cartItemsContainer.innerHTML += `
+                    <div class="item">
+                        <span>${item.nome}</span>
+                        <div class="quantity-controls">
+                            <button onclick="alterarQuantidade(${index}, -1)">-</button>
+                            <span>${item.quantidade}</span>
+                            <button onclick="alterarQuantidade(${index}, 1)">+</button>
+                        </div>
+                        <span>R$ ${subtotal.toFixed(2).replace(".", ",")}</span>
+                    </div>
+                `;
+            });
+
+            
+            document.getElementById("total-value").textContent = `R$ ${total.toFixed(2).replace(".", ",")}`;
+        }
+
+        
+        function adicionarAoCarrinho(nome, preco) {
+            const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            const itemExistente = carrinho.find(item => item.nome === nome);
+
+            if (itemExistente) {
+                itemExistente.quantidade += 1;
+            } else {
+                carrinho.push({ nome: nome, preco: preco, quantidade: 1 });
+            }
+
+            localStorage.setItem("carrinho", JSON.stringify(carrinho));
+            carregarCarrinho();
+        }
+
+        
+        function alterarQuantidade(index, delta) {
+            const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+            const item = carrinho[index];
+
+            if (item) {
+                item.quantidade = Math.max(1, item.quantidade + delta); 
+                if (item.quantidade === 0) {
+                    carrinho.splice(index, 1); 
+                }
+                localStorage.setItem("carrinho", JSON.stringify(carrinho));
+                carregarCarrinho();
+            }
+        }
+
+        
+        function finalizarCompra() {
+            alert("Compra finalizada!");
+            localStorage.removeItem("carrinho"); 
+            carregarCarrinho(); 
+        }
+
+        
+        window.onload = carregarCarrinho;
+    </script>
+
+   <footer>
+    <p>&copy; 2024 LSGames - Todos os direitos reservados.</p>
+</footer>
+</body>
+</html>

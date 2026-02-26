@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <link rel="icon" href="./imagens/LSGames.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Promotion</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: rgb(138,34,195);
+            background: linear-gradient(0deg, rgba(138,34,195,1) 0%, rgba(7,59,126,1) 60%);
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat; 
+            height: 100vh; 
+            width: 100vw; 
+            margin: 0; 
+            padding: 0; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center; 
+        }
+
+        .logo-img {
+            position:absolute;
+            top: 20px;
+            left: 20px;
+          
+        }
+
+        .logo-img img {
+            width: 200px;
+            height: auto;
+            
+        }
+
+        .pai-container {
+            max-width: 1000px;
+            width: 90%;
+            margin-top: 20px; /* Adiciona espaço entre os contêineres */
+            background-color: #1a1a3d;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.5);
+            padding: 10px;
+        }
+
+        .pai-content {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .game-thumbnail {
+            position: relative;
+        }
+
+        .game-thumbnail img {
+            width: 300px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .desconto {
+            position: absolute;
+            width: 240px;
+            bottom: 10px;
+            left: 10px;
+            background-color: #4caf50;
+            color: #fff;
+            padding: 2px 10px;
+            font-size: 1.8em;
+            border-radius: 10px;
+        }
+
+        .game-info {
+            margin-left: 20px;
+            color: #ffffff;
+        }
+
+        .game-title {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .release-date {
+            font-size: 1em;
+            color: #90ee90;
+            margin: 10px 0;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .tag {
+            background-color: #444;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .adicionar-carrinho {
+            background-color: #007FFF;
+            color: #fff;
+            padding: 10px 20px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .adicionar-carrinho:hover {
+            background-color: #005fb8;
+        }
+    </style>
+     
+</head>
+<body>
+    <!-- Logo posicionada mais à esquerda -->
+    <div class="logo-img">
+        <a href="generos.html"><img src="./imagens/LSGames.png" alt="LS Games Logo"></a>
+    </div>
+
+    <!-- Containers dos jogos centralizados na tela, um abaixo do outro -->
+    <div class="pai-container">
+        <div class="pai-content">
+            <div class="game-thumbnail">
+               <a href="2k25.html"> <img src="./imagens/2k25.jpg" alt="Game Thumbnail"></a>
+                <div class="desconto">R$ 244,93</div>
+            </div>
+            <div class="game-info">
+                <div class="game-title">NBA 2K25</div>
+                <div class="release-date">Release date: 4 Sep, 2024</div>
+                <div class="tags">
+                    <div class="tag">Sports</div>
+                    <div class="tag">eSports</div>
+                    <div class="tag">Multiplayer</div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <div class="pai-container">
+        <div class="pai-content">
+            <div class="game-thumbnail">
+               <a href="fc25.html"><img src="./imagens/fc25.jpg" alt="Game Thumbnail"></a> 
+                <div class="desconto">R$ 299,00</div>
+            </div>
+            <div class="game-info">
+                <div class="game-title">FC 25</div>
+                <div class="release-date">Release date: 27 Sep, 2024</div>
+                <div class="tags">
+                    <div class="tag">Sports</div>
+                    <div class="tag">Soccer</div>
+                    <div class="tag">Simulaton</div>
+                </div>
+               
+            </div>
+        </div>  
+    </div>
+
+    <div class="pai-container">
+        <div class="pai-content">
+            <div class="game-thumbnail">
+               <a href="f124.html"> <img src="./imagens/f124.jpg" alt="Game Thumbnail"></a>
+                <div class="desconto"> R$179,50</div>
+            </div>
+            <div class="game-info">
+                <div class="game-title">F1 24</div>
+                <div class="release-date">Release date: 31 May, 2024</div>
+                <div class="tags">
+                    <div class="tag">Racing</div>
+                    <div class="tag">Driving </div>
+                    <div class="tag">Multiplayer</div>
+                </div>
+              
+            </div>
+        </div>
+    </div>
+</body>
+</html>

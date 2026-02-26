@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <link rel="icon" href="./imagens/LSGames.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lançamentos</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: rgb(138,34,195);
+            background: linear-gradient(0deg, rgba(138,34,195,1) 0%, rgba(7,59,126,1) 60%);
+            
+            color: aliceblue;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            color: white;
+        }
+
+        .produtos {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            width: 70%;
+            margin: 15px 0;
+            justify-items: center; 
+        }
+
+        .produto {
+            background-color: rgb(161, 155, 155);
+            color: black;
+            border-radius: 10px;
+            width: 250px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .produto img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .produto h2 {
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+
+        .produto p {
+            font-size: 0.9em;
+        }
+
+        .produto button {
+            margin-top: 10px;
+            background-color: #318CE7;
+            color: black;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .produto button:hover {
+            background-color: #255a99;
+        }
+
+        
+        .container {
+            width: 67%;
+            max-width: 1200px;
+            height: 350px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 40px;
+            background-color: white;    
+        }
+
+        .subcarroca {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .item {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            z-index: 1;
+        }
+
+        .prev-btn {
+            left: 10px;
+        }
+
+        .next-btn {
+            right: 10px;
+        }
+
+        .carousel-btn:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .logo-img {
+            position: absolute;
+            top: 0;
+            left:0;
+            width: 200px;
+            height: auto;
+            padding: 8px;
+        }
+
+        footer {
+            background-color: #1e1e1e;
+            color: white;
+            text-align: center;
+            padding: 2px 0;
+            width: 100%;
+        }
+    </style>
+    
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="home.html">
+                <img class="logo-img" src="./imagens/LSGames.png" alt="logo" >
+            </a>
+        </nav>
+    </header>
+    
+        <div class="container">
+            <div class="subcarroca">
+                <div class="item">
+                    <img src="https://cromossomonerd.com.br/wp-content/uploads/2024/10/open-graph-dragon-ball-sparking-zero.jpg" alt="Slide 1">
+                </div>
+                <div class="item">
+                    <img src="./imagens/gta.jpg  "
+                        alt="Slide 2">
+                </div>
+                <div class="item">
+                    <img src="./imagens/silenthill.jpg"
+                        alt="Slide 3">
+                </div>
+                <div class="item">
+                    <img src="./imagens/GW.jpg"
+                        alt="Slide 4">
+                </div>
+            </div>
+
+            <button class="carousel-btn prev-btn">◀</button>
+            <button class="carousel-btn next-btn">▶</button>
+        </div>
+    
+    <section class="produtos">
+        <div class="produto">
+            <img src="./imagens/assassinscrredmirage.jpg"
+                alt="jogo 1">
+            <p>Conheça a história de Basim, um ladrão de rua astuto com visões de pesadelo, que busca respostas e justiça enquanto percorre as movimentadas ruas de Bagdá do século IX.</p>
+           <a href="assassinscred.html"><button id="avaliacaomsg0">Comprar</button></a> 
+        </div>
+        <div class="produto">
+            <img src="./imagens/fc25.jpg" alt="jogo 2">
+            <p>O EA SPORTS FC™ 25 oferece mais maneiras de vencer pelo clube. Forme equipes com amigos em seus modos favoritos com o novo 5v5 Rush e gerencie seu clube até a vitória, já que o FC 10 oferece mais controle tático do que nunca.</p>
+            <a href="fc25.html"><button id="avaliacaomsg1">Comprar</button></a>
+        </div>
+        <div class="produto">
+            <img src="./imagens/liarsbar.jpg" alt="jogo 3">
+            <p>"Mergulhe nessa experiência multiplayer online ambientada em um bar suspeito onde os jogos são tão perigosos quanto os clientes. Junte-se a uma mesa de 4 e teste suas habilidades em Liar's Dice e Liar’s Deck, onde mentir e blefar são a chave para a vitória. Pronto para uma noite no Liar's Bar?</p>
+            <a href="liarbar.html"><button id="avaliacaomsg2">Comprar</button></a>
+        </div>
+        <div class="produto">
+            <img src="./imagens/deadbydylight.jpg" alt="jogo 4">
+            <p>Dead by Daylight é um jogo de terror multiplayer (4v1) onde um jogador assume o papel do selvagem Assassino, e os outros quatro jogadores jogam como Sobreviventes, tentando escapar do Assassino e evitar serem pegos e mortos. </p>
+            <a href="deadby.html"><button id="avaliacaomsg3">Comprar</button></a>
+        </div>
+    </section>
+    <!--=============================================================================================-->
+   
+
+
+    <script>
+        const track = document.querySelector('.subcarroca');
+        const items = document.querySelectorAll('.item');
+        const prevButton = document.querySelector('.prev-btn');
+        const nextButton = document.querySelector('.next-btn');
+        let currentIndex = 0;
+        const totalItems = items.length;
+
+        function updateCarousel() {
+            const moveAmount = -currentIndex * 100;
+            track.style.transform = `translateX(${moveAmount}%)`;
+        }
+
+        nextButton.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % totalItems;
+            updateCarousel();
+        });
+
+        prevButton.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + totalItems) % totalItems;
+            updateCarousel();
+        });
+
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % totalItems;
+            updateCarousel();
+        }, 3000);
+    </script>
+    <footer>
+        <p>&copy; 2024 LSGames - Todos os direitos reservados.</p>
+    </footer>
+</body>
+
+</html>
